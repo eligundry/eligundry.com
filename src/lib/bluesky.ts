@@ -16,7 +16,8 @@ async function getAgent() {
 
 async function sendPost(
   text: string,
-  extra?: any
+  // createdAt must be an ISO 8601 string: the lexicon rejects a Date
+  extra?: Partial<bsky.AppBskyFeedPost.Record>
 ): Promise<{ uri: string; cid: string }> {
   const agent = await getAgent()
   const richText = new RichText({

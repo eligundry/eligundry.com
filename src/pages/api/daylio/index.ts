@@ -120,7 +120,9 @@ ${post.markdown ?? ''}
           )
         }
 
-        return blueSky.sendPost(message, { createdAt: post.time })
+        return blueSky.sendPost(message, {
+          createdAt: post.time.toISOString(),
+        })
       })
     )
 
