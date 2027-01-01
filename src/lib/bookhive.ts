@@ -163,8 +163,10 @@ export function toBook(
     title: record.title,
     author: record.authors,
     // Bluesky's CDN serves any ATProto blob, and unlike the PDS's getBlob it
-    // doesn't redirect to a link that expires in a minute
-    cover: `https://cdn.bsky.app/img/feed_fullsize/plain/${did}/${cid}@jpeg`,
+    // doesn't redirect to a link that expires in a minute. Leave off its
+    // `@jpeg` suffix: Astro keeps it in the optimized file's name, and Workers
+    // static assets redirect a path with an @ to %40, which browsers loop on.
+    cover: `https://cdn.bsky.app/img/feed_fullsize/plain/${did}/${cid}`,
     url: `https://bookhive.buzz/books/${record.hiveId}`,
     rating: (record.stars ?? 0) / 2,
     ratedAt:
