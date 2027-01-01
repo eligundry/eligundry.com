@@ -77,7 +77,8 @@ test('toBook', () => {
   ).toEqual({
     title: 'Book',
     author: 'Author',
-    cover: 'https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:abc/bafkcover',
+    cover:
+      'https://pds.example/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Aabc&cid=bafkcover',
     url: 'https://bookhive.buzz/books/bk_1',
     rating: 4.5,
     // 3 AM UTC is still New Year's Eve in New York

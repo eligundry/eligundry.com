@@ -151,10 +151,21 @@ export function shelf(
   )
 }
 
+/**
+ * The PDS URL of a blob. getBlob answers with a redirect to a link that
+ * expires in a minute, so follow it only when downloading.
+ */
+export function blobURL({ did, pds }: BookhiveActor, cid: string): string {
+  const url = new URL('/xrpc/com.atproto.sync.getBlob', pds)
+  url.searchParams.set('did', did)
+  url.searchParams.set('cid', cid)
+  return url.toString()
+}
+
 /** A record as the homepage shows it. Books without a cover are left out. */
 export function toBook(
   record: BookhiveRecord,
-  { did }: BookhiveActor
+  actor: BookhiveActor
 ): BookhiveBook | null {
   const cid = record.cover?.ref.$link
   if (!cid) return null
@@ -162,11 +173,9 @@ export function toBook(
   return {
     title: record.title,
     author: record.authors,
-    // Bluesky's CDN serves any ATProto blob, and unlike the PDS's getBlob it
-    // doesn't redirect to a link that expires in a minute. Leave off its
-    // `@jpeg` suffix: Astro keeps it in the optimized file's name, and Workers
-    // static assets redirect a path with an @ to %40, which browsers loop on.
-    cover: `https://cdn.bsky.app/img/feed_fullsize/plain/${did}/${cid}`,
+    // The original blob from Eli's PDS. Astro downloads it at build time and
+    // serves an optimized copy from the site, so no one's CDN is hotlinked.
+    cover: blobURL(actor, cid),
     url: `https://bookhive.buzz/books/${record.hiveId}`,
     rating: (record.stars ?? 0) / 2,
     ratedAt:
