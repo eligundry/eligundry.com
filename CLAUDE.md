@@ -39,7 +39,7 @@ This is a personal website built with **Astro** as the main framework, using **P
 - `src/components/`: Reusable UI components
 - `src/layouts/`: Page layout templates
 - `src/content/`: Content collections (blog posts, talks, resume experiences)
-- `src/lib/`: Utility libraries and integrations (Last.fm, Goodreads, Bluesky, etc.)
+- `src/lib/`: Utility libraries and integrations (Last.fm, Bookhive, Bluesky, etc.)
 - `src/lib/database/`: Database schema and migrations
 - `src/styles/`: Global styles and theme configuration
 
@@ -48,7 +48,7 @@ This is a personal website built with **Astro** as the main framework, using **P
 - Uses Astro Content Collections for type-safe content management
 - Blog posts, talks, and resume experiences are stored as Markdown/MDX files in `src/content/`
 - Collections are defined in `src/content.config.ts`. `getCollection` returns entries sorted by ID, not loader order: use `getFeelings()` or sort by the `order` field (`byOrder`) from `src/lib/collections.ts` when order matters
-- Dynamic data integrations with Last.fm, Goodreads, and other APIs
+- Dynamic data integrations with Last.fm, Bookhive, and other APIs
 
 ### Database
 
@@ -75,9 +75,10 @@ This is a personal website built with **Astro** as the main framework, using **P
 
 - Publishes blog/link/feelings content (and hand-made static pages) to ATProto via `src/lib/standardSite.ts`, triggered in prerendered page renders and deduped through the `standard_site_documents` table — see [`docs/standard-site.md`](./docs/standard-site.md)
 
-### Goodreads
+### Books (Bookhive)
 
-- Homepage books come from Goodreads' public widgets, and every build saves them to the `goodreads_reviews` table. `pnpm goodreads:import <export.csv>` backfills reviews from a Goodreads export — see [`docs/goodreads.md`](./docs/goodreads.md)
+- Homepage books come from the `buzz.bookhive.book` records in Eli's ATProto repo (`eligundry.dev`), read straight from the PDS at build time by `src/content/bookhive.ts` and `src/lib/bookhive.ts`. Stars are 1 to 10 in the record and shown as half stars out of 5
+- The `goodreads_reviews` table is an archive of the Goodreads years; builds no longer write to it. `pnpm goodreads:import <export.csv>` still loads a Goodreads export — see [`docs/goodreads.md`](./docs/goodreads.md)
 
 ### GitHub Contributions
 

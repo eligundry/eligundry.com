@@ -6,7 +6,7 @@ export default {
   copyright: `Copyright © ${new Date().getFullYear()}. Eli Gundry`,
   googleTagManagerID: 'GTM-W7KHFLM',
   lastFmUsername: 'eli_pwnd',
-  goodreadsUserID: '29665939',
+  bookhiveHandle: 'eligundry.dev',
   github: 'eligundry',
   twitter: '@eligundry',
   seoImage: '',

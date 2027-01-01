@@ -79,9 +79,10 @@ export const standardSiteDocuments = sqliteTable('standard_site_documents', {
   updatedAt: integer('updatedAt', { mode: 'timestamp' }).default(timestampSQL),
 })
 
-// Every book on Eli's Goodreads shelves, keyed by Goodreads' book ID. Each build
-// upserts what the public shelf widget shows, and `pnpm goodreads:import`
-// backfills from a Goodreads CSV export, which is the only source of the review
+// Every book on Eli's Goodreads shelves, keyed by Goodreads' book ID. Builds
+// used to upsert what the public shelf widget showed, until the homepage moved
+// to Bookhive; now it's an archive. `pnpm goodreads:import` loads a Goodreads
+// CSV export, which is the only source of the review
 // text and reading dates. Dates are YYYY-MM-DD text.
 export const goodreadsReviews = sqliteTable('goodreads_reviews', {
   bookId: text('bookId').primaryKey(),

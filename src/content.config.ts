@@ -4,7 +4,7 @@ import { file, glob } from 'astro/loaders'
 import { parse as parseYaml } from 'yaml'
 import { withOrder } from './lib/collections'
 import { feelingsCollection } from './content/feelings'
-import { createGoodreadsCollection } from './content/goodreads'
+import { createBookhiveCollection } from './content/bookhive'
 import config from './config'
 import { createLastFmCoverCollection } from './content/lastfm'
 import { linksCollection } from './content/links'
@@ -200,17 +200,15 @@ export const collections = {
   }),
   feelings: feelingsCollection,
   links: linksCollection,
-  currentlyReading: createGoodreadsCollection({
-    userID: config.goodreadsUserID,
-    shelf: 'currently-reading',
+  currentlyReading: createBookhiveCollection({
+    handle: config.bookhiveHandle,
+    shelf: 'reading',
     limit: 2,
   }),
-  recentlyRead: createGoodreadsCollection({
-    userID: config.goodreadsUserID,
-    shelf: 'read',
+  recentlyRead: createBookhiveCollection({
+    handle: config.bookhiveHandle,
+    shelf: 'finished',
     limit: 16,
-    sort: 'date_read',
-    order: 'd',
   }),
   lastfmCovers: createLastFmCoverCollection(config.lastFmUsername),
 }
