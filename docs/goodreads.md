@@ -1,13 +1,14 @@
 # Goodreads reviews
 
-Goodreads retired its shelf RSS feeds in October 2026, so the homepage reads
-books from the public shelf widget (`src/content/goodreads.ts`). Because
-Goodreads keeps taking public data away, every book the site sees is also saved
-to the `goodreads_reviews` table, keyed by Goodreads' book ID.
+The homepage's books come from Bookhive now (`src/content/bookhive.ts`), which
+keeps them as `buzz.bookhive.book` records in Eli's own ATProto repo. The
+`goodreads_reviews` table is an archive of the Goodreads years, keyed by
+Goodreads' book ID, and builds no longer write to it.
 
-## Where the data comes from
+## Where the data came from
 
-- **Each build**: the Goodreads content loader upserts the books from the
+- **Each build, until the move to Bookhive**: a loader that read Goodreads'
+  public shelf widget (Goodreads retired its RSS feeds in October 2026) upserted the books from the
   `currently-reading` and `read` widgets: title, author, cover, shelf, rating,
   review ID, and the rating date when the updates widget has it. A failed write
   fails the build.
